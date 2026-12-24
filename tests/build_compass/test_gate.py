@@ -302,6 +302,22 @@ class GateCase(Harness):
         self.assertEqual(code, 0, out)
         self.assertIn("never seen failing (may not test anything): C1", out)
 
+    def test_missing_script_under_dash_does_not_count_as_red(self):
+        """On Debian and Ubuntu `sh` is dash, which ends with 2, not 127, when the file is missing."""
+        import shutil
+        if not shutil.which("dash"):
+            self.skipTest("no dash on this machine")
+        self.project(line("C1", "dash no_such_test.sh"))
+        code, out = self.gate("run")
+        self.assertEqual(code, 1, out)
+        self.assertIn("does not count as seeing the check fail", out.replace("\n", " "))
+        (self.root / "no_such_test.sh").write_text("exit 2\n")          # a script that says no with 2 is red
+        self.assertEqual(self.gate("run")[0], 1)
+        (self.root / "no_such_test.sh").write_text("exit 0\n")
+        code, out = self.gate("run")
+        self.assertEqual(code, 0, out)
+        self.assertNotIn("never seen failing", out)
+
     # A4: a pipe must not hide a failing command
     def test_pipe_does_not_hide_failure(self):
         import shutil
@@ -1566,6 +1582,9 @@ class Steps(Harness):
         self.two_tests()
         self.write("b.done", "")                                         # a.py still fails
         picked = [0, 3, 5, 9, 10, 11, 14, 17]
+        stops = subprocess.run(["bash", "-e", "-c", "[[ -f no.such ]]; true"]).returncode
+        if stops:                                                        # bash 4.1 and later do stop on `[[`
+            picked.remove(10)
         cmds = [self.BLIND[n][0] for n in picked]
         self.project("".join(line("C%d" % n, c) for n, c in enumerate(cmds, 1)), lock=False)
         code, out = self.gate("lock")

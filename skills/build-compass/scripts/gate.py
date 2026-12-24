@@ -89,6 +89,8 @@ PREFIX_WORDS = {"!", "{", "time", "command", "builtin", "exec", "nohup", "nice",
                 "then", "else", "elif", "do", "while", "until"}
 BAD_PATH_RE = re.compile(r"[`'\"*?\[\]{}|<>;&$\\\s]")
 NOT_FOUND = (126, 127)
+# dash, the `sh` of Debian and Ubuntu, ends with 2 and this line when the script is missing.
+DASH_NO_FILE_RE = re.compile(r"^\S+: \d+: (?:cannot|can't) open .+: No such file", re.I | re.M)
 # 141 = killed by SIGPIPE, 23 = curl "write error": the reader closed the pipe early.
 PIPE_EXITS = (141, 23)
 BROKEN_PIPE_RE = re.compile(r"broken ?pipe|EPIPE", re.I)
@@ -846,7 +848,7 @@ def run_all(p, checks, ids, timeout, seen_red):
             code, tail, seconds = run_one(p, c, timeout, bash)
             if code == 0:
                 pass
-            elif code in NOT_FOUND:
+            elif code in NOT_FOUND or (code == 2 and DASH_NO_FILE_RE.search(tail)):
                 note = ("command not found or not runnable; this does not count as seeing the "
                         "check fail")
             elif piped and (code in PIPE_EXITS or BROKEN_PIPE_RE.search(tail)):
