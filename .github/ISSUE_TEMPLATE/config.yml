@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a security problem
+    url: https://github.com/vishnuanapalli/skillbase/security/advisories/new
+    about: Please report it in private, not in an issue.
+  - name: Add your skill
+    url: https://github.com/vishnuanapalli/skillbase/blob/main/CONTRIBUTING.md
+    about: You do not need an issue. The guide takes you to a pull request.

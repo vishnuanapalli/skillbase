@@ -1,0 +1,29 @@
+name: Take a skill down
+description: Your own skill, a copy of your work, or a skill that does harm
+title: "Take down: "
+body:
+  - type: input
+    id: skill
+    attributes:
+      label: Which skill?
+      placeholder: login/skill-name
+    validations:
+      required: true
+  - type: dropdown
+    id: why
+    attributes:
+      label: Why?
+      options:
+        - I wrote it
+        - It copies my work
+        - It does harm
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: more
+    attributes:
+      label: What should we know?
+      description: For a copy, link the original. This issue is public, so report the details of a security problem in private instead.
+    validations:
+      required: true

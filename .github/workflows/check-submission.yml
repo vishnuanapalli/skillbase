@@ -1,0 +1,56 @@
+# Runs the submission checks on a pull request that adds or changes a skill.
+#
+# It decides nothing alone. A person reads every file and runs the same checks from their own copy of main before a merge.
+# GitHub takes this file from the pull request itself, so a pull request can rewrite it. A green mark is a hint, never proof.
+#
+# The checkers come from the base commit (base/). The pull request's files (pr/) are only read as data. Nothing in pr/ is run.
+name: Check submission
+
+on:
+  pull_request:
+    paths: ["community/**", "evals/**", "reviews/**", "imports/**"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-submission-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Get the checkers from the base commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: base
+          persist-credentials: false
+
+      - name: Get the pull request's files, as data
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: pr
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check who sent it and what it touches (S9)
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+          LOGIN: ${{ github.event.pull_request.user.login }}
+          # The job's own read-only token, used once to ask GitHub how old the account is.
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          created=$(gh api "users/$LOGIN" --jq .created_at) || created=
+          git -C pr diff --no-ext-diff --no-renames --name-only -z "$BASE...$HEAD" > changed.txt
+          python3 -I -B base/scripts/check_pr.py --event "$GITHUB_EVENT_PATH" --created-at "$created" --paths-file changed.txt --folder-file folder.txt
+
+      - name: Check the skill (S1 to S8)
+        if: ${{ !cancelled() }}
+        run: |
+          if [ ! -s folder.txt ]; then echo "Not checked: this pull request is not about exactly one skill of its author."; exit 1; fi
+          python3 -I -B base/scripts/check_submission.py "pr/$(cat folder.txt)"

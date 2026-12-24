@@ -1,0 +1,6 @@
+interface:
+  display_name: "Research"
+  short_description: "Answer a question from sources it opened and dated"
+  default_prompt: "Use $research to look this up and tell me how sure you are."
+policy:
+  allow_implicit_invocation: true

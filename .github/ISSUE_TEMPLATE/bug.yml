@@ -1,0 +1,27 @@
+name: Something does not work
+description: A skill, the installer or a check does the wrong thing
+title: "Bug: "
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Which skill or script?
+      placeholder: research, install.py ...
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What did you do, and what happened?
+      description: Paste what you typed and what came back. Take out anything private.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+  - type: input
+    id: setup
+    attributes:
+      label: Your agent, its version, and your system
+      placeholder: Claude Code 2.1, macOS 15

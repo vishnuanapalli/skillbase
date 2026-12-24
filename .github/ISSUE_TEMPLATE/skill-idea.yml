@@ -1,0 +1,24 @@
+name: Idea for a skill
+description: A skill that you would like to see
+title: "Idea: "
+body:
+  - type: textarea
+    id: job
+    attributes:
+      label: What should it help with?
+      description: The job, in plain words, and who does it.
+    validations:
+      required: true
+  - type: textarea
+    id: now
+    attributes:
+      label: What goes wrong today without it?
+      description: An example of what you typed and what came back helps most.
+    validations:
+      required: true
+  - type: checkboxes
+    id: build
+    attributes:
+      label: Would you write it?
+      options:
+        - label: Yes, I would like to try. CONTRIBUTING.md says how.

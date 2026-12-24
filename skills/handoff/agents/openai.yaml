@@ -1,0 +1,6 @@
+interface:
+  display_name: "Handoff"
+  short_description: "Save or resume work with a checked state file"
+  default_prompt: "Use $handoff to save the state of this work."
+policy:
+  allow_implicit_invocation: true
