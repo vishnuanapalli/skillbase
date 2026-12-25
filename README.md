@@ -1,6 +1,6 @@
 # Skillbase
 
-Skills for AI agents, with honest test results. Check out some of my skills and a collection of others.
+Skills for AI agents, with honest test results. Check out some of my skills and a collection of others. Add your skill and join the community.
 
 Browse them, and skills by other people, at **[useskillbase.com](https://useskillbase.com)**.
 
