@@ -1,6 +1,6 @@
 # Skillbase
 
-Four skills for AI agents, with honest test results. A skill is a folder of instructions that your agent reads when it needs them.
+Skills for AI agents, with honest test results. Check out some of my skills and a collection of others.
 
 Browse them, and skills by other people, at **[useskillbase.com](https://useskillbase.com)**.
 
