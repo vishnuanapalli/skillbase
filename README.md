@@ -8,12 +8,12 @@ Browse them, and skills by other people, at **[useskillbase.com](https://useskil
 |---|---|
 | [Build Compass](skills/build-compass) | Turns a rough idea into a working website or web app, and says "done" only after its checks ran |
 | [My Voice](skills/my-voice) | Drafts messages that sound like you, and learns from your edits. It never sends anything |
-| [Research](skills/research) | Answers from sources it opened, with dates, and says how sure it is |
+| [Research](skills/research) | Looks up answers, and says how sure it is |
 | [Handoff](skills/handoff) | Saves the state of your work, so a fresh chat can pick it up |
 
 ## Install
 
-You need git and Python 3.8 or later.
+You need git and Python 3.8+.
 
 ```bash
 git clone https://github.com/vishnuanapalli/skillbase.git
@@ -26,32 +26,35 @@ Then open a new session in Claude Code and say "research ...", "build me a ...",
 - One skill only: `python3 install.py research claude`
 - Every option: `python3 install.py --help`
 
-The installer only copies files. It uses no network, changes no settings, and replaces nothing unless you add `--force`. It can also copy the skills to where Codex and Cursor look for them, but we have not run them there yet.
+The installer only copies files. It uses no network, changes no settings, and replaces nothing without `--force`. It also copies them for Codex and Cursor: not run there yet.
 
 ## Results
 
-The same AI did the same tasks with and without the skill. Build Compass: after a grader looked at disputed failures.
-
 <!-- numbers: readme -->
-| Skill | Without it | With it | Tokens |
-| --- | --- | --- | --- |
-| Build Compass, 12 build tasks | 96 of 127 checks passed | 113 of 127 checks passed | 3.1 times as many |
-| Research, 11 questions | 11 of 11 right | 11 of 11 right | 2.9 times as many |
-| My Voice | Not tested yet |  |  |
-| Handoff | Not tested yet |  |  |
+Two different things: a **tick** means that a skill does what it says, a **medal** that it beat plain AI, the same AI without it, on at least 10 of 14 jobs.
+
+| Skill | Promises kept | Against plain AI |
+| --- | --- | --- |
+| My Voice | Tick, 8 of 8 | Gold: better on 13 of 14 jobs |
+| Handoff | Tick, 7 of 7 | No gain: better on 0 of 7 small jobs, worse on 1 |
+| Build Compass | Tick, 5 of 6 | No medal test yet |
+| Research | No tick, 5 of 8 | No medal test yet |
+
+- My Voice got its Gold after a setup with 36 to 38 messages. It asks you for about 5, which we did not test. With the same messages pasted in, plain AI was level on 3 of 3 jobs.
+- Everything ran once, with one AI model: Claude Sonnet 5.6, in Claude Code.
 <!-- end -->
 
-**No skill has a badge yet.** Both tested skills helped less than we asked of them before the test: neither clearly beat the same AI given one good sentence of advice. See [the full results](docs/RESULTS.md) and [how we test](docs/HOW-WE-TEST.md).
+More: [all results](docs/RESULTS.md) with losses and cost, and [how we test](docs/HOW-WE-TEST.md).
 
 ## Add your skill
 
-Anyone can send one, no coding needed. [CONTRIBUTING.md](CONTRIBUTING.md) takes you through it. A script checks it, then a person reads every file before it is listed.
+No coding needed: see [CONTRIBUTING.md](CONTRIBUTING.md). A script checks it, then a person reads every file.
 
 ## Good to know
 
-- A skill works with the same rights as your agent. Read it before you install it, ours too.
+- A skill has your agent's rights: read it before you install it, ours too.
 - Found a security problem? See [SECURITY.md](SECURITY.md).
 
 ## Licence
 
-[MIT](LICENSE). Skills in `community/` belong to their authors and carry their own licence.
+[MIT](LICENSE). Skills in `community/` carry their authors' own licence.

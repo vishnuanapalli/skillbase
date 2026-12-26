@@ -5,6 +5,8 @@
 import importlib.util
 import io
 import os
+import re
+import subprocess
 import tempfile
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
@@ -692,6 +694,43 @@ class MoreFamilies(unittest.TestCase):
 
     def test_skill_stays_under_its_word_cap(self):
         self.assertLess(len(read_doc("SKILL.md").split()), 1200)
+
+    # step 1 is a command, so a lookup that was skipped shows
+    def test_the_profile_lookup_command_does_what_the_text_says(self):
+        step = read_doc("SKILL.md").split("## 1. Find the profile")[1].split("## 2.")[0]
+        command = step.split("```")[1].strip()
+        with tempfile.TemporaryDirectory() as root:
+            skill, home, own = (os.path.join(root, name) for name in ("skill dir", "home", "own"))
+            command = command.replace("<this skill folder>", skill)
+
+            def look(**extra):
+                env = {"HOME": home, "PATH": os.environ.get("PATH", "")}
+                env.update(extra)
+                return subprocess.run(["sh", "-c", command], env=env, stdout=subprocess.PIPE,
+                                      stderr=subprocess.DEVNULL, universal_newlines=True).stdout
+
+            self.assertEqual(look(), "NO PROFILE\n")
+            for path, text in ((os.path.join(skill, "references"), "third"), (os.path.join(home, ".my-voice"), "second"),
+                               (own, "first")):                                      # the later one written wins
+                os.makedirs(path)
+                with open(os.path.join(path, "profile.md"), "w", encoding="utf-8") as handle:
+                    handle.write(text + "\n")
+                self.assertEqual(look(MY_VOICE_HOME=own), "%s\nPROFILE: %s\n" % (text, os.path.join(path, "profile.md")))
+            self.assertTrue(look().startswith("second\n"))                           # the variable is not set
+
+    def test_when_to_ask_is_one_list_and_serious_comes_before_always(self):
+        step = read_doc("SKILL.md").split("## 2. Ask once")[1].split("## 3.")[0]
+        rows = [line for line in step.splitlines() if re.match(r"\d\. ", line)]
+        self.assertEqual([line[0] for line in rows], list("123456"))
+        for row, words in zip(rows, ("No profile", "that is the yes", "never`", "even on `always`", "= always`", "Anything else: ask")):
+            self.assertIn(words, row)
+        self.assertIn("no draft until they answer", step)
+
+    def test_the_facts_rules_are_there(self):
+        step = read_doc("SKILL.md").split("## 3. Draft")[1].split("## 4.")[0]
+        for words in ("Their words for a time, place, amount or person stay", "A missing fact is a [bracket]",
+                      "A yes answers only the question you asked"):
+            self.assertIn(words, step)
 
     def test_the_anyone_test_is_at_the_top_and_never_a_reason_to_add(self):
         top = read_doc("SKILL.md").split("## 1.")[0]

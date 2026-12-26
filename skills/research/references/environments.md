@@ -12,19 +12,20 @@ Work out three things before stage 1: can you open web pages, can you keep files
 
 ## Without web search
 
-You cannot open a page, so you cannot cite one. Say so in the first line of your reply, before anything else:
+You cannot open a web page, so you cannot cite one. Which case is it?
 
-> I cannot open web pages here, so nothing below is checked today.
+**They saved or pasted pages.** Nothing changes about asking: post the question line and the depth card from stage 1, and leave the pages closed until they answer. Add one line to the card: "I cannot open web pages here, so this will rest only on the pages you gave me."
 
-Then do 2, and offer 1 and 3 in one line at the end. Start with 1 only if they already gave you sources:
+Then the pages are sources with `file:<name>` or `pasted:<label>` locators, read today, and the full format applies. The answer still comes first. Under `## Not checked` (at quick, after `How sure:`), give the date on each page and say that a newer one may exist.
 
-1. **They can give you the sources.** Ask them to paste the pages or attach the files. Those become sources with `pasted:<label>` or `file:<name>` locators, read today, and the full format applies.
-2. **They want an answer now.** Do not ask the depth question. Answer from memory in this shape:
-   - First line: `From memory, not checked today.`
-   - The answer, then `How sure:` with Medium or Low. Never High.
-   - `Where to check:` the organisation and the name of the page to look for. Do not write a web address from memory, because remembered addresses are often wrong.
-   - No `## Sources`, no `[S1]` marks, no quotes. The script is not run on this shape.
-3. **It can wait.** Tell them to turn on web search, or to ask again in a tool that has it.
+**There are no pages at all.** There is nothing to research, so there is no depth to choose. Answer from memory in this shape:
+
+- The answer, first. Its first sentence starts with `From memory, not checked today:`.
+- `How sure:` with Medium or Low. Never High.
+- `Where to check:` the organisation and the name of the page to look for. Do not write a web address from memory, because remembered addresses are often wrong.
+- One line that says you cannot open web pages here, and how to get a checked answer: paste or attach the pages, turn on web search, or ask again in a tool that has it.
+- No `## Sources`, no `[S1]` marks, no quotes. The script is not run on this shape.
+- The hole, last, as always.
 
 Prices, versions, rules and anything dated after your training are the facts most likely to be wrong from memory. Say that about the specific fact, not as a general disclaimer.
 

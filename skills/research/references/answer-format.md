@@ -56,6 +56,7 @@ It also warns, without failing, when all of a key claim's sources sit on one sit
 - **`published`** is the date on the page. A year or a month is fine. Write `undated` when the page shows none. Never guess one.
 - **The note** says what kind of source it is (`primary` where the fact begins, `secondary` for a retelling, `crowd` for reviews and forums) and how much you read when it was not the whole thing (`abstract only`, `summary`, `first page`).
 - **The hole is the biggest one.** Of everything under `## Not checked`, it is the gap most likely to change what this person does. A trifle there is filler: write `none that matters`.
+- **The marks survive the trip to the chat.** A shorter text posted in the chat keeps `[S1]` beside each key claim, in the answer itself too, and the line of each source it marks.
 - **Key claims are few.** A claim belongs there only if the answer would change without it.
 - **Leave out empty sections.** A quick answer is often just Answer, Key claims and Sources. At standard and deep, keep `## Not checked` even when it is one line.
 
@@ -83,7 +84,7 @@ Assuming: adult card, Harlow main branch.
 
 ## Answer
 
-No. Harlow ended late fees on 1 July 2025, so the weekend is fine. You are only billed if an item is 30 days overdue, when it counts as lost.
+No. Harlow ended late fees on 1 July 2025 [S1][S2], so the weekend is fine. You are only billed if an item is 30 days overdue, when it counts as lost [S1].
 
 How sure: High. The library's own fees page says so and the council minutes record the vote.
 

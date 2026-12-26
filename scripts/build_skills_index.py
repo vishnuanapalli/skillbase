@@ -8,7 +8,8 @@ Every value is computed from files in this repo. One that cannot be computed is 
 says why. "path" and "source" are the skill's place in the public repo.
 
 A community skill is in the index only while its review record matches its files (or says "hidden"); any other is
-left out and named on stderr. Needs only the standard library; runs install.py into a temporary folder.
+left out and named on stderr. One of ours that scripts/not-public.txt names is left out too.
+Needs only the standard library; runs install.py into a temporary folder.
 """
 import argparse
 import importlib.util
@@ -214,9 +215,15 @@ def head(read_git, paths):
     return tuple(line.split()) + (None,)
 
 
+def not_public():
+    """Our own skills that are not public yet: the first word of each line of the list, where there is one."""
+    f = ROOT / "scripts/not-public.txt"
+    return {line.split()[0] for line in f.read_text(encoding="utf-8").splitlines() if line.strip()} if f.is_file() else set()
+
+
 def build(read_git=False):
     """(index, notes). notes name the community skills that were left out, and why."""
-    skills, notes = [entry(skill) for skill in sorted(installer.SKILLS)], []
+    skills, notes = [entry(skill) for skill in sorted(set(installer.SKILLS) - not_public())], []
     for skill in installer.community_ids():
         problem = installer.unsafe_community(skill)
         record = None

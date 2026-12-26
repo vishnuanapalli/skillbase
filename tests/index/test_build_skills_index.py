@@ -18,6 +18,8 @@ ROOT = Path(__file__).resolve().parents[2]
 # Where each skill lies here. The index gives its place in the public repo, skills/<name>.
 FIRST_PARTY = {"build-compass": "skills/build-compass", "handoff": "skills/handoff", "my-voice": "skills/my-voice",
                "research": "skills/research"}
+LATER = ROOT / "scripts/not-public.txt"        # ours, and not public yet: the first word of each line. The public repo has no such file.
+PUBLIC = set(FIRST_PARTY) - {line.split()[0] for line in (LATER.read_text(encoding="utf-8") if LATER.is_file() else "").splitlines() if line.strip()}
 # Without GIT_DIR and the like, so that a git command here can only reach the throwaway repo.
 CLEAN = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
 # The agreed keys, in order.
@@ -70,7 +72,7 @@ class ThisRepo(Case):
         index = self.index()
         self.assertEqual(list(index), TOP)
         ours = [s for s in index["skills"] if s["first_party"]]      # community/ holds other people's, once one is listed
-        self.assertEqual({s["id"]: s["path"] for s in ours}, {name: "skills/" + name for name in FIRST_PARTY})
+        self.assertEqual({s["id"]: s["path"] for s in ours}, {name: "skills/" + name for name in PUBLIC})
         for skill in ours:
             with self.subTest(skill=skill["id"]):
                 self.assertEqual(list(skill), KEYS)
@@ -190,6 +192,16 @@ class PlantedRepo(Case):
         skill = self.build()[0][self.ID]
         self.assertIsNone(skill["reviewed"])
         self.assertIn("differ", skill["reasons"]["reviewed"])
+
+    def test_a_skill_of_ours_that_is_not_public_yet_is_not_in_the_index(self):
+        def ours():
+            self.build()
+            return {s["id"] for s in self.index()["skills"] if s["first_party"]}
+        self.assertEqual(ours(), set(FIRST_PARTY))
+        (self.repo / "scripts/not-public.txt").write_text("handoff scripts/any.py\n\n", encoding="utf-8")
+        self.assertEqual(ours(), set(FIRST_PARTY) - {"handoff"})
+        (self.repo / "scripts/not-public.txt").write_text("", encoding="utf-8")
+        self.assertEqual(ours(), set(FIRST_PARTY))
 
     def test_a_folder_that_is_no_skill_is_named(self):
         (self.repo / "community/octocat/Bad_Name").mkdir()

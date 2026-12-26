@@ -53,7 +53,7 @@ In every command, put your own login (spelled as on GitHub) for `your-login` and
 
 1. The same check runs on your pull request. It reads your files and never runs them. On your first one, GitHub may wait until we start it.
 2. **A person reads every file**, and may ask for changes or say no.
-3. After the merge we add it to the list, and it shows on the site with your login, your licence and "Not tested yet". We may test it later.
+3. After the merge we add it to the list, and it shows on the site with your login, your licence and "No result here yet". We may test it later.
 
 One person does this in spare time, so there is no promised date. One open pull request at a time. To update your skill, press **Sync fork** on GitHub, run `git pull`, then open a new one.
 

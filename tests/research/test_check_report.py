@@ -757,6 +757,42 @@ class CapsMatchTheDocs(unittest.TestCase):
         with open(FORMAT_DOC, encoding="utf-8") as handle:
             for text in (step, handle.read()):
                 self.assertIn("%d words at most" % cr.HOLE_WORDS, text)
+        self.assertIn("the last line of every answer, a shorter version or follow-up included", step)
+
+    def test_only_the_person_names_a_depth(self):
+        with open(os.path.join(ROOT, "skills", "research", "SKILL.md"), encoding="utf-8") as handle:
+            frame = handle.read().split("## 1. Frame")[1].split("## 2. Gather")[0]
+        for words in ("until they answer, search nothing, open nothing and answer nothing", "Pages they saved or pasted change nothing: they stay closed", "their own words named a depth", "launch arguments you wrote"):
+            self.assertIn(words, frame)
+
+    def test_saved_pages_change_nothing_about_asking_and_nothing_goes_above_the_answer(self):
+        with open(os.path.join(ROOT, "skills", "research", "references", "environments.md"), encoding="utf-8") as handle:
+            text = handle.read()
+        self.assertNotIn("Do not ask the depth question", text)
+        self.assertNotIn("before anything else", text)
+        part = text.split("## Without web search")[1].split("\n## ")[0]
+        pages, memory = part.split("**There are no pages at all.**")
+        self.assertIn("leave the pages closed until they answer", pages)
+        self.assertIn("The answer still comes first", pages)
+        self.assertIn("- The answer, first.", memory)
+
+    def test_the_chat_keeps_the_source_marks_at_every_depth(self):
+        with open(os.path.join(ROOT, "skills", "research", "SKILL.md"), encoding="utf-8") as handle:
+            step = handle.read().split("## 4. Answer")[1].split("## Stop")[0]
+        output = next(line for line in step.splitlines() if line.startswith("Output:"))
+        self.assertIn("keeps the source mark (`[S1]`) beside each key claim", output)
+        self.assertIn("at every depth", output)
+
+    def test_the_description_starts_on_safety_and_saved_pages_and_keeps_its_exclusions(self):
+        with open(os.path.join(ROOT, "skills", "research", "SKILL.md"), encoding="utf-8") as handle:
+            line = next(row for row in handle if row.startswith("description: "))
+        description = line[len("description: "):].strip()
+        self.assertLessEqual(len(description), 1024)
+        use, skip = description.split(" Not for ")
+        for words in ("safety", "recall", "pages or notices they saved"):
+            self.assertIn(words, use)
+        for words in ("emergencies", "never change", "maths or homework", "opinions", "brainstorming", "writing", "code", "a file"):
+            self.assertIn(words, skip)
 
 
 class ShippedExamples(unittest.TestCase):

@@ -8,7 +8,7 @@ The two SHA-256 are the ones scripts/check_submission.py printed when a person r
 others, something changed after the reading and nothing is written. The record goes to reviews/<login>/<name>.json. Until
 it is there, install.py refuses the skill and the list of skills leaves it out. It commits nothing.
 
-A result on someone else's skill is no part of this: a newly listed skill is "Not tested yet".
+A result on someone else's skill is no part of this: a newly listed skill is "No result here yet".
 """
 import argparse
 import datetime
